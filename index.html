@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invitación XV Años</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:black;
+    overflow:hidden;
+}
+
+/* Pantallas */
+
+#bienvenida,
+#transicion,
+#invitacion{
+    width:100vw;
+    height:100vh;
+}
+
+#bienvenida{
+    display:block;
+    cursor:pointer;
+}
+
+#bienvenida img,
+video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+#transicion,
+#invitacion{
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Imagen inicial -->
+
+<div id="bienvenida">
+    <img src="bienvenida.png" alt="Bienvenida">
+</div>
+
+<!-- Video de transición -->
+
+<div id="transicion">
+    <video id="videoTransicion">
+        <source src="transicion.mp4" type="video/mp4">
+    </video>
+</div>
+
+<!-- Video principal -->
+
+<div id="invitacion">
+    <video id="videoInvitacion" controls>
+        <source src="invitacion.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+
+const bienvenida = document.getElementById("bienvenida");
+const transicion = document.getElementById("transicion");
+const invitacion = document.getElementById("invitacion");
+
+const videoTransicion = document.getElementById("videoTransicion");
+const videoInvitacion = document.getElementById("videoInvitacion");
+
+/* Al tocar la imagen */
+
+bienvenida.addEventListener("pointerdown", () => {
+
+    bienvenida.style.display = "none";
+
+    transicion.style.display = "block";
+
+    videoTransicion.play();
+
+});
+
+/* Cuando termina la transición */
+
+videoTransicion.addEventListener("ended", () => {
+
+    transicion.style.display = "none";
+
+    invitacion.style.display = "block";
+
+    videoInvitacion.play();
+
+});
+
+</script>
+
+</body>
+</html>
